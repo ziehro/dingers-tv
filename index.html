@@ -74,7 +74,10 @@ function loadSpot(key) {
     gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
     texOk = true;
   };
-  img.src = 'spheres/' + encodeURIComponent(key) + (big ? '' : '-2k') + '.jpg';
+  // Sphere Lab beaches live in lab/s/ (same names); built-in spots in spheres/.
+  const file = encodeURIComponent(key) + (big ? '' : '-2k') + '.jpg';
+  img.onerror = () => { if (S.spot === key && !img.src.includes('/lab/s/')) img.src = 'lab/s/' + file; };
+  img.src = 'spheres/' + file;
 }
 
 // ---- vectors ----

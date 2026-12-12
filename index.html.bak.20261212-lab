@@ -1,0 +1,372 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Dingers TV</title>
+<script src="https://www.gstatic.com/cast/sdk/libs/caf_receiver/v3/cast_receiver_framework.js"></script>
+<style>
+  html,body{margin:0;height:100%;background:#0b2433;overflow:hidden;cursor:none}
+  canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+  #idle{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;
+    color:#fff;font:600 3.2vh system-ui,sans-serif;text-shadow:0 2px 8px #000;transition:opacity .6s}
+  #idle b{font:900 11vh system-ui,sans-serif;color:#FFD54F;letter-spacing:.02em}
+  #idle span{opacity:.8;margin-top:1.5vh}
+</style>
+</head>
+<body>
+<canvas id="gl"></canvas>
+<canvas id="hud"></canvas>
+<div id="idle"><b>DINGERS!</b><span id="idleMsg">Pick a spot on your phone and play</span></div>
+<script>
+'use strict';
+// Dingers TV: draws the phone's game in landscape. The phone sends the world state over a Cast channel;
+// the world is the same as the app's (metres, y up, batter's eyes at (0,1.6,0), -z = image centre).
+const NS = 'urn:x-cast:xyz.driftwest.dingers';
+const EYE = 1.6;
+const glc = document.getElementById('gl'), hc = document.getElementById('hud'), idle = document.getElementById('idle');
+const gl = glc.getContext('webgl', {antialias: false, alpha: false});
+const ctx = hc.getContext('2d');
+let W = 1, H = 1, DPR = 1;
+
+// ---- state from the phone ----
+const S = {
+  spot: '', spotName: '', water: 0, units: 'ft',
+  rock: {c: '#ffffff', s: 0.075, ball: true},
+  cam: 'stat',                 // stat | follow | free
+  f: [0, 0, -1], u: [0, 1, 0], v: 64, aim: 0,
+  ball: null, fol: false, trail: [], marks: [],
+  head: '', detail: '', headAt: -99, status: '', sub: '',
+  joy: [0, 0], last: -99,
+};
+
+// ---- sphere ----
+const VS = 'attribute vec2 a;varying vec2 p;void main(){p=a;gl_Position=vec4(a,0.,1.);}';
+const FS = 'precision highp float;uniform sampler2D T;uniform vec3 R,U,F;uniform vec2 K;uniform float L;varying vec2 p;' +
+  'void main(){vec3 d=normalize(F+p.x*K.x*R+p.y*K.y*U);float lon=atan(d.x,-d.z);float lat=asin(clamp(d.y,-1.,1.));' +
+  'vec2 uv=vec2(lon/6.2831853+.5,.5-lat/3.1415927);gl_FragColor=vec4(texture2D(T,uv).rgb*L,1.);}';
+function sh(t, s) { const o = gl.createShader(t); gl.shaderSource(o, s); gl.compileShader(o); return o; }
+const prog = gl.createProgram();
+gl.attachShader(prog, sh(gl.VERTEX_SHADER, VS)); gl.attachShader(prog, sh(gl.FRAGMENT_SHADER, FS)); gl.linkProgram(prog);
+gl.useProgram(prog);
+const buf = gl.createBuffer();
+gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW);
+const aLoc = gl.getAttribLocation(prog, 'a');
+gl.enableVertexAttribArray(aLoc); gl.vertexAttribPointer(aLoc, 2, gl.FLOAT, false, 0, 0);
+const U_ = n => gl.getUniformLocation(prog, n);
+const uR = U_('R'), uU = U_('U'), uF = U_('F'), uK = U_('K'), uL = U_('L');
+const tex = gl.createTexture();
+let texOk = false, fade = 0;
+const big = gl.getParameter(gl.MAX_TEXTURE_SIZE) >= 4096;
+function loadSpot(key) {
+  if (!key || key === S.spot) return;
+  S.spot = key; texOk = false; fade = 0;
+  const img = new Image();
+  img.onload = () => {
+    if (S.spot !== key) return;
+    gl.bindTexture(gl.TEXTURE_2D, tex);
+    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, img);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+    texOk = true;
+  };
+  img.src = 'spheres/' + encodeURIComponent(key) + (big ? '' : '-2k') + '.jpg';
+}
+
+// ---- vectors ----
+const dot = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
+const cross = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]];
+const norm = a => { const l = Math.hypot(a[0], a[1], a[2]) || 1; return [a[0] / l, a[1] / l, a[2] / l]; };
+const mix = (a, b, t) => [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, a[2] + (b[2] - a[2]) * t];
+const D = Math.PI / 180;
+const dirOf = (yaw, tilt) => [Math.sin(yaw * D) * Math.cos(tilt * D), Math.sin(tilt * D), -Math.cos(yaw * D) * Math.cos(tilt * D)];
+const yawOf = f => Math.atan2(f[0], -f[2]) / D;
+const wrap = d => ((d % 360) + 540) % 360 - 180;
+
+// ---- camera ----
+const C = {f: [0, 0, -1], u: [0, 1, 0], fov: 52, R: [1, 0, 0], U: [0, 1, 0], K: [1, 1]};
+let baseYaw = 0, baseTilt = -3, freeYaw = null, freeTilt = 0, followW = 0;
+const ball = {p: null, shown: [0, 0, 0]};
+
+function camera(dt) {
+  let f, u, fov;
+  if (S.cam === 'follow') {
+    // The phone's own view (its follow cam is already in f/u). Narrower than the phone: the TV is wide.
+    f = norm(mix(C.f, S.f, Math.min(1, dt * 14)));
+    u = norm(mix(C.u, S.u, Math.min(1, dt * 14)));
+    fov = S.v * 0.78;
+  } else {
+    if (S.cam === 'free') {
+      if (freeYaw === null) { freeYaw = yawOf(C.f); freeTilt = Math.asin(Math.max(-1, Math.min(1, C.f[1]))) / D; }
+      const [jx, jy] = S.joy;
+      if (Math.abs(jx) > 0.12) freeYaw += jx * Math.abs(jx) * 90 * dt;
+      if (Math.abs(jy) > 0.12) freeTilt = Math.max(-45, Math.min(45, freeTilt - jy * Math.abs(jy) * 55 * dt));
+      baseYaw = freeYaw; baseTilt = freeTilt;
+    } else { // stationary: behind the batter, turns slowly with where they're facing
+      freeYaw = null;
+      baseYaw += wrap(S.aim - baseYaw) * Math.min(1, dt * 1.2);
+      baseTilt += (-3 - baseTilt) * Math.min(1, dt * 2);
+    }
+    let bf = dirOf(baseYaw, baseTilt);
+    fov = 52;
+    const want = S.fol && ball.p ? 1 : 0;
+    followW += (want - followW) * Math.min(1, dt * (want ? 6 : 2.5));
+    if (followW > 0.001 && ball.p) {
+      const d = [ball.shown[0], ball.shown[1] - EYE, ball.shown[2]];
+      const dist = Math.hypot(d[0], d[1], d[2]);
+      if (dist > 0.05) {
+        bf = norm(mix(bf, norm(d), followW));
+        fov = 52 + (Math.max(18, 52 - dist * 0.3) - 52) * followW;
+      }
+    }
+    f = bf; u = [0, 1, 0];
+  }
+  C.fov += (fov - C.fov) * Math.min(1, dt * 5);
+  C.f = f; C.u = u;
+  const R = norm(cross(f, u)), Up = cross(R, f);
+  C.R = R; C.U = Up;
+  const t = Math.tan(C.fov * D / 2);
+  C.K = [t * W / H, t];
+}
+
+// World point -> screen px; null when behind.
+function proj(x, y, z) {
+  const v = [x, y - EYE, z];
+  const cz = dot(v, C.f);
+  if (cz <= 0.05) return null;
+  const sx = W / 2 + dot(v, C.R) / cz / C.K[0] * W / 2;
+  const sy = H / 2 - dot(v, C.U) / cz / C.K[1] * H / 2;
+  return [sx, sy, cz];
+}
+
+// ---- splashes ----
+let parts = [];
+function splash(x, z, size) {
+  const n = Math.round(40 + 90 * size);
+  for (let i = 0; i < n; i++) {
+    const a = Math.random() * Math.PI * 2, r = Math.random() * 1.4 * size;
+    parts.push({x, y: 0.05, z, vx: Math.cos(a) * r, vy: (2 + Math.random() * 6) * size, vz: Math.sin(a) * r,
+      life: 0.8 + Math.random() * 0.7, max: 1.5, s: 0.25 + 0.25 * size, ring: false});
+  }
+  for (let i = 0; i < 40; i++) {
+    const a = i / 40 * Math.PI * 2, r = 2.2 * size;
+    parts.push({x, y: 0.03, z, vx: Math.cos(a) * r, vy: 0, vz: Math.sin(a) * r, life: 2.2, max: 2.2, s: 0.35 * size + 0.15, ring: true});
+  }
+}
+
+// ---- drawing ----
+function pxSize(sizeM, depth, minPx) { return Math.max(minPx, sizeM * (H / (2 * C.K[1])) / depth); }
+
+function drawFlags(now) {
+  const m = S.marks, n = Math.floor(m.length / 3);
+  for (let i = 0; i < n; i++) {
+    const p = proj(m[i * 3], 0, m[i * 3 + 1]);
+    if (!p) continue;
+    const k = m[i * 3 + 2], newest = i === n - 1;
+    const col = k === 2 ? '#FFD54F' : k === 1 ? '#FFFFFF' : '#9E9E9E';
+    const s = H / 720, bob = newest ? 4 * s * (1 + Math.sin(now * 5)) : 0;
+    const bx = p[0], by = p[1] - bob, pole = 42 * s, fw = 28 * s, fh = 18 * s;
+    ctx.shadowColor = 'rgba(0,0,0,.8)'; ctx.shadowBlur = 4 * s;
+    ctx.strokeStyle = '#eee'; ctx.lineWidth = 2.5 * s;
+    ctx.beginPath(); ctx.moveTo(bx, by); ctx.lineTo(bx, by - pole); ctx.stroke();
+    ctx.fillStyle = col;
+    ctx.beginPath(); ctx.moveTo(bx, by - pole); ctx.lineTo(bx + fw, by - pole + fh / 2); ctx.lineTo(bx, by - pole + fh); ctx.fill();
+    ctx.beginPath(); ctx.arc(bx, by, 4 * s, 0, 7); ctx.fill();
+    ctx.shadowBlur = 0;
+    ctx.fillStyle = '#000'; ctx.font = `800 ${13 * s}px system-ui,sans-serif`; ctx.textAlign = 'center';
+    ctx.fillText(String(i + 1), bx + fw * 0.36, by - pole + fh / 2 + 4.5 * s);
+  }
+}
+
+const rockShape = (() => { const pts = []; let r = 3; for (let i = 0; i < 14; i++) { r = (r * 9301 + 49297) % 233280;
+  const a = i / 14 * Math.PI * 2, rad = 0.78 + (r / 233280) * 0.22; pts.push([Math.cos(a) * rad, Math.sin(a) * rad * 0.85]); } return pts; })();
+
+function drawBall() {
+  if (!ball.p) return;
+  const p = proj(ball.shown[0], Math.max(0.03, ball.shown[1]), ball.shown[2]);
+  if (!p) return;
+  const r = pxSize(S.rock.s, p[2], 9 * H / 720) / 2;
+  const g = ctx.createRadialGradient(p[0] - r * 0.3, p[1] - r * 0.35, r * 0.1, p[0], p[1], r * 1.1);
+  g.addColorStop(0, '#ffffff'); g.addColorStop(1, S.rock.ball ? '#c4c0b6' : shade(S.rock.c, 0.45));
+  ctx.fillStyle = g;
+  ctx.shadowColor = 'rgba(0,0,0,.55)'; ctx.shadowBlur = 4;
+  ctx.beginPath();
+  if (S.rock.ball) ctx.arc(p[0], p[1], r, 0, 7);
+  else rockShape.forEach(([x, y], i) => i ? ctx.lineTo(p[0] + x * r, p[1] + y * r) : ctx.moveTo(p[0] + x * r, p[1] + y * r));
+  ctx.fill();
+  ctx.shadowBlur = 0;
+  if (!S.rock.ball) { ctx.globalCompositeOperation = 'multiply'; ctx.fillStyle = S.rock.c; ctx.fill(); ctx.globalCompositeOperation = 'source-over'; }
+}
+function shade(hex, k) {
+  const n = parseInt(hex.slice(1), 16);
+  return `rgb(${((n >> 16) & 255) * k | 0},${((n >> 8) & 255) * k | 0},${(n & 255) * k | 0})`;
+}
+
+function drawTrail() {
+  const t = S.trail, n = Math.floor(t.length / 3);
+  for (let i = 0; i < n; i++) {
+    const p = proj(t[i * 3], t[i * 3 + 1], t[i * 3 + 2]);
+    if (!p) continue;
+    const a = (i + 1) / n * 0.5;
+    ctx.fillStyle = `rgba(255,255,255,${a})`;
+    ctx.beginPath(); ctx.arc(p[0], p[1], Math.max(1.5, pxSize(0.06, p[2], 2.5) / 2), 0, 7); ctx.fill();
+  }
+}
+
+function drawParts(dt) {
+  const keep = [];
+  for (const q of parts) {
+    q.life -= dt;
+    if (q.life <= 0) continue;
+    if (!q.ring) q.vy -= 9.81 * dt;
+    q.x += q.vx * dt; q.y = Math.max(0.02, q.y + q.vy * dt); q.z += q.vz * dt;
+    keep.push(q);
+    const p = proj(q.x, q.y, q.z);
+    if (!p) continue;
+    const life = q.life / q.max, r = pxSize(q.s, p[2], 2.5) / 2;
+    ctx.fillStyle = `rgba(255,255,255,${q.ring ? life * 0.6 : Math.min(1, life * 1.5) * 0.9})`;
+    ctx.beginPath(); ctx.arc(p[0], p[1], r, 0, 7); ctx.fill();
+  }
+  parts = keep;
+}
+
+function drawHud(now) {
+  const s = H / 720;
+  ctx.textBaseline = 'alphabetic';
+  ctx.shadowColor = 'rgba(0,0,0,.85)'; ctx.shadowBlur = 6 * s;
+  // corner: logo + spot
+  ctx.textAlign = 'left';
+  ctx.fillStyle = '#FFD54F'; ctx.font = `900 ${30 * s}px system-ui,sans-serif`;
+  ctx.fillText('DINGERS!', 28 * s, 48 * s);
+  ctx.fillStyle = '#fff'; ctx.font = `600 ${17 * s}px system-ui,sans-serif`;
+  ctx.fillText(S.spotName, 30 * s, 72 * s);
+  // score
+  ctx.textAlign = 'right';
+  ctx.font = `800 ${26 * s}px system-ui,sans-serif`;
+  ctx.fillText(S.status, W - 28 * s, 48 * s);
+  ctx.font = `600 ${18 * s}px system-ui,sans-serif`;
+  ctx.fillText(S.sub, W - 28 * s, 74 * s);
+  // headline: pops in, holds, fades
+  const age = now - S.headAt;
+  if (S.head && age < 3.2) {
+    const a = age < 2.4 ? 1 : 1 - (age - 2.4) / 0.8;
+    const pop = age < 0.18 ? 0.7 + age / 0.18 * 0.3 : 1;
+    ctx.globalAlpha = Math.max(0, a);
+    ctx.textAlign = 'center';
+    ctx.fillStyle = '#FFD54F';
+    ctx.font = `900 ${58 * s * pop}px system-ui,sans-serif`;
+    ctx.fillText(S.head, W / 2, H * 0.3);
+    if (S.detail) {
+      ctx.fillStyle = '#fff'; ctx.font = `700 ${24 * s}px system-ui,sans-serif`;
+      ctx.fillText(S.detail, W / 2, H * 0.3 + 40 * s);
+    }
+    ctx.globalAlpha = 1;
+  }
+  // camera mode tag
+  ctx.textAlign = 'left'; ctx.font = `600 ${14 * s}px system-ui,sans-serif`; ctx.fillStyle = 'rgba(255,255,255,.7)';
+  ctx.fillText(S.cam === 'follow' ? '📷 Following the phone' : S.cam === 'free' ? '🕹 Free look' : '🏟 Stationary', 30 * s, H - 26 * s);
+  ctx.shadowBlur = 0;
+}
+
+let lastT = performance.now() / 1000;
+function frame() {
+  const now = performance.now() / 1000, dt = Math.min(0.1, now - lastT);
+  lastT = now;
+  const w = Math.round(innerWidth * DPR), h = Math.round(innerHeight * DPR);
+  if (w !== W || h !== H) { W = glc.width = hc.width = w; H = glc.height = hc.height = h; gl.viewport(0, 0, W, H); }
+  // ball eases toward the phone's latest position (messages come ~20 a second), jumps when it teleports
+  if (ball.p) {
+    const d = Math.hypot(ball.p[0] - ball.shown[0], ball.p[1] - ball.shown[1], ball.p[2] - ball.shown[2]);
+    ball.shown = d > 8 ? ball.p.slice() : mix(ball.shown, ball.p, Math.min(1, dt * 22));
+  }
+  camera(dt);
+  fade = Math.min(1, fade + dt * 1.5);
+  if (texOk) {
+    gl.uniform3fv(uR, C.R); gl.uniform3fv(uU, C.U); gl.uniform3fv(uF, C.f); gl.uniform2fv(uK, C.K); gl.uniform1f(uL, fade);
+    gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+  } else { gl.clearColor(0.04, 0.14, 0.2, 1); gl.clear(gl.COLOR_BUFFER_BIT); }
+  ctx.clearRect(0, 0, W, H);
+  const live = now - S.last < 4;
+  idle.style.opacity = live && texOk ? 0 : 1;
+  if (texOk) { drawFlags(now); drawTrail(); drawParts(dt); drawBall(); drawHud(now); }
+  requestAnimationFrame(frame);
+}
+
+// ---- messages ----
+function onMsg(m) {
+  if (!m || typeof m !== 'object') return;
+  const now = performance.now() / 1000;
+  S.last = now;
+  switch (m.t) {
+    case 'hi':
+      S.spotName = m.name || ''; S.water = +m.water || 0; S.units = m.units || 'ft';
+      if (m.rock) S.rock = {c: m.rock.c || '#ffffff', s: +m.rock.s || 0.075, ball: !!m.rock.ball};
+      if (m.cam) S.cam = m.cam;
+      if (m.spot !== S.spot) { S.marks = []; S.trail = []; ball.p = null; baseYaw = S.water; S.aim = S.water; }
+      loadSpot(m.spot);
+      break;
+    case 'f':
+      if (m.f) S.f = norm(m.f);
+      if (m.u) S.u = norm(m.u);
+      if (m.v) S.v = m.v;
+      if (typeof m.a === 'number') S.aim = m.a;
+      if (m.b) { if (!ball.p) ball.shown = m.b.slice(); ball.p = m.b; } else ball.p = null;
+      S.fol = !!m.fo;
+      S.trail = m.tr || [];
+      S.marks = m.m || [];
+      if ((m.h || '') !== S.head) { S.head = m.h || ''; S.headAt = now - (+m.ha || 0); }
+      S.detail = m.d || '';
+      S.status = m.s || ''; S.sub = m.s2 || '';
+      break;
+    case 'sp': splash(+m.x, +m.z, +m.s || 0.5); break;
+    case 'cam': S.cam = m.cam || 'stat'; S.joy = [0, 0]; break;
+    case 'joy': S.joy = [+m.x || 0, +m.y || 0]; break;
+  }
+}
+
+addEventListener('resize', () => { DPR = Math.min(2, devicePixelRatio || 1); });
+DPR = Math.min(2, devicePixelRatio || 1);
+requestAnimationFrame(frame);
+
+const params = new URLSearchParams(location.search);
+if (window.cast && cast.framework && !params.has('demo')) {
+  const rc = cast.framework.CastReceiverContext.getInstance();
+  rc.addCustomMessageListener(NS, ev => onMsg(typeof ev.data === 'string' ? JSON.parse(ev.data) : ev.data));
+  rc.addEventListener(cast.framework.system.EventType.SENDER_DISCONNECTED, () => {
+    document.getElementById('idleMsg').textContent = 'Phone disconnected';
+  });
+  const o = new cast.framework.CastReceiverOptions();
+  o.disableIdleTimeout = true;
+  o.customNamespaces = {[NS]: cast.framework.system.MessageType.JSON};
+  o.skipPlayersLoad = true;
+  rc.start(o);
+} else if (params.has('demo')) {
+  // Browser preview: a fake pitch and hit every few seconds.
+  onMsg({t: 'hi', spot: params.get('demo') || 'maple', name: 'Maple Bay (demo)', water: 18, rock: {c: '#b9b2a6', s: 0.07, ball: false}, cam: params.get('cam') || 'stat'});
+  const marks = [];
+  let t0 = performance.now() / 1000;
+  setInterval(() => {
+    const t = performance.now() / 1000 - t0, aim = 18;
+    const fwd = dirOf(aim, 0), side = dirOf(aim + 90, 0);
+    let b = null, fo = 0, tr = [];
+    if (t < 1.2) { const k = t / 1.2; b = [fwd[0] * 18 * (1 - k) + side[0] * 0.3, 1.0, fwd[2] * 18 * (1 - k) + side[2] * 0.3]; }
+    else if (t < 5.2) {
+      const k = (t - 1.2), d = k * 22, y = 1 + k * 16 - 4.9 * k * k;
+      const dd = dirOf(aim + 12, 0);
+      if (y > 0) { b = [dd[0] * d, y, dd[2] * d]; fo = 1; }
+      for (let i = 0; i < 30; i++) { const kk = k * i / 30, yy = 1 + kk * 16 - 4.9 * kk * kk; if (yy > 0) tr.push(dd[0] * kk * 22, yy, dd[2] * kk * 22); }
+      if (y <= 0 && marks.length === 0 || (y <= 0 && marks[marks.length - 3] !== dd[0] * 3.27 * 22)) {
+        if (!marks.includes(dd[0] * 3.27 * 22)) { marks.push(dd[0] * 3.27 * 22, dd[2] * 3.27 * 22, 2); splash(dd[0] * 3.27 * 22, dd[2] * 3.27 * 22, 1); }
+      }
+    } else { t0 = performance.now() / 1000; }
+    onMsg({t: 'f', f: fwd, u: [0, 1, 0], v: 64, a: aim, b, fo, tr, m: marks,
+      h: t > 3 && t < 5.2 ? 'DINGER!' : '', d: '384 ft · into the drink', ha: Math.max(0, t - 3), s: '3 / 10', s2: '💦 2 · 712 ft'});
+  }, 50);
+}
+</script>
+</body>
+</html>

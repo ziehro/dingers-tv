@@ -1,0 +1,1546 @@
+{
+ "v": 1,
+ "base": "https://ziehro.github.io/dingers-tv/",
+ "spheres": [
+  {
+   "id": "maple",
+   "name": "Maple Bay",
+   "island": "Vancouver Island",
+   "src": "spheres/maple.jpg",
+   "builtin": true,
+   "water": {
+    "yaw": 18,
+    "frm": -47,
+    "to": 79,
+    "shore": 22
+   },
+   "auto": false,
+   "review": 86,
+   "grade": "C"
+  },
+  {
+   "id": "sandwell",
+   "name": "Sandwell",
+   "island": "Gabriola Island",
+   "src": "spheres/sandwell.jpg",
+   "builtin": true,
+   "water": {
+    "yaw": 11,
+    "frm": -29,
+    "to": 65,
+    "shore": 55
+   },
+   "auto": false,
+   "review": 15,
+   "grade": "A"
+  },
+  {
+   "id": "dionisio",
+   "name": "Dionisio Point",
+   "island": "Galiano Island",
+   "src": "spheres/dionisio.jpg",
+   "builtin": true,
+   "water": {
+    "yaw": -7,
+    "frm": -50,
+    "to": 30,
+    "shore": 38
+   },
+   "auto": false,
+   "review": 18,
+   "grade": ""
+  },
+  {
+   "id": "flat",
+   "name": "Flat Top Island",
+   "island": "Eastview Beach",
+   "src": "spheres/flat.jpg",
+   "builtin": true,
+   "water": {
+    "yaw": -43,
+    "frm": -180,
+    "to": 94,
+    "shore": 14
+   },
+   "auto": false,
+   "review": 7,
+   "grade": "A"
+  },
+  {
+   "id": "gonzales",
+   "name": "Gonzales Bay",
+   "island": "Victoria",
+   "src": "spheres/gonzales.jpg",
+   "builtin": true,
+   "water": {
+    "yaw": 36,
+    "frm": -72,
+    "to": 144,
+    "shore": 40
+   },
+   "auto": false
+  },
+  {
+   "id": "billys-beach",
+   "name": "Billys Beach",
+   "island": "Acorn Island",
+   "src": "lab/s/billys-beach.jpg",
+   "builtin": false,
+   "review": 1,
+   "grade": "A",
+   "water": {
+    "yaw": -38,
+    "frm": -140,
+    "to": 65,
+    "shore": 30
+   },
+   "auto": true,
+   "conf": 0.87
+  },
+  {
+   "id": "cabbage-island",
+   "name": "Cabbage Island",
+   "island": "Cabbage Island",
+   "src": "lab/s/cabbage-island.jpg",
+   "builtin": false,
+   "review": 2,
+   "grade": "C",
+   "water": {
+    "yaw": 0.0,
+    "frm": -45.0,
+    "to": 45.0,
+    "shore": 30
+   },
+   "auto": true,
+   "conf": 0.0
+  },
+  {
+   "id": "cabbage-cabbage-island",
+   "name": "Cabbage Island",
+   "island": "Cabbage Island",
+   "src": "lab/s/cabbage-cabbage-island.jpg",
+   "builtin": false,
+   "review": 3,
+   "grade": "C",
+   "water": {
+    "yaw": 141,
+    "frm": 111,
+    "to": 171,
+    "shore": 30
+   },
+   "auto": true,
+   "conf": 0.6
+  },
+  {
+   "id": "pirates-cove-north",
+   "name": "Pirates Cove North",
+   "island": "DeCourcy Island",
+   "src": "lab/s/pirates-cove-north.jpg",
+   "builtin": false,
+   "review": 4,
+   "grade": "C",
+   "water": {
+    "yaw": -10,
+    "frm": -88,
+    "to": 70,
+    "shore": 30
+   },
+   "auto": true,
+   "conf": 0.83
+  },
+  {
+   "id": "pirates-cove",
+   "name": "Pirates Cove",
+   "island": "DeCourcy Island",
+   "src": "lab/s/pirates-cove.jpg",
+   "builtin": false,
+   "review": 5,
+   "grade": "B",
+   "water": {
+    "yaw": 53,
+    "frm": 49,
+    "to": 58,
+    "shore": 30
+   },
+   "auto": true,
+   "conf": 0.6
+  },
+  {
+   "id": "ruxton-passage",
+   "name": "Ruxton Passage",
+   "island": "DeCourcy Island",
+   "src": "lab/s/ruxton-passage.jpg",
+   "builtin": false,
+   "review": 6,
+   "grade": "C",
+   "water": {
+    "yaw": 0,
+    "frm": -8,
+    "to": 8,
+    "shore": 30
+   },
+   "auto": true,
+   "conf": 0.62
+  },
+  {
+   "id": "berry-point",
+   "name": "Berry Point",
+   "island": "Gabriola Island",
+   "src": "lab/s/berry-point.jpg",
+   "builtin": false,
+   "review": 8,
+   "grade": "C",
+   "water": {
+    "yaw": 82,
+    "frm": -32,
+    "to": 196,
+    "shore": 30
+   },
+   "auto": true,
+   "conf": 0.89
+  },
+  {
+   "id": "brickyard",
+   "name": "Brickyard",
+   "island": "Gabriola Island",
+   "src": "lab/s/brickyard.jpg",
+   "builtin": false,
+   "review": 9,
+   "grade": "C",
+   "water": {
+    "yaw": 4,
+    "frm": -4,
+    "to": 12,
+    "shore": 30
+   },
+   "auto": true,
+   "conf": 0.69
+  },
+  {
+   "id": "degnan-bay",
+   "name": "Degnan Bay",
+   "island": "Gabriola Island",
+   "src": "lab/s/degnan-bay.jpg",
+   "builtin": false,
+   "review": 10,
+   "grade": "A",
+   "water": {
+    "yaw": -36,
+    "frm": -132,
+    "to": 60,
+    "shore": 30
+   },
+   "auto": true,
+   "conf": 0.85
+  },
+  {
+   "id": "drumbeg",
+   "name": "Drumbeg",
+   "island": "Gabriola Island",
+   "src": "lab/s/drumbeg.jpg",
+   "builtin": false,
+   "review": 11,
+   "grade": "A",
+   "water": {
+    "yaw": 136,
+    "frm": 78,
+    "to": 196,
+    "shore": 30
+   },
+   "auto": true,
+   "conf": 0.87
+  },
+  {
+   "id": "duder-beach",
+   "name": "Duder Beach",
+   "island": "Gabriola Island",
+   "src": "lab/s/duder-beach.jpg",
+   "builtin": false,
+   "review": 12,
+   "grade": "B",
+   "water": {
+    "yaw": 10,
+    "frm": -58,
+    "to": 80,
+    "shore": 30
+   },
+   "auto": true,
+   "conf": 0.84
+  },
+  {
+   "id": "gabriola-sands-east",
+   "name": "Gabriola Sands East",
+   "island": "Gabriola Island",
+   "src": "lab/s/gabriola-sands-east.jpg",
+   "builtin": false,
+   "review": 13,
+   "grade": "C",
+   "water": {
+    "yaw": 4,
+    "frm": -44,
+    "to": 53,
+    "shore": 30
+   },
+   "auto": true,
+   "conf": 0.9
+  },
+  {
+   "id": "gabriola-sands-west",
+   "name": "Gabriola Sands West",
+   "island": "Gabriola Island",
+   "src": "lab/s/gabriola-sands-west.jpg",
+   "builtin": false,
+   "review": 14,
+   "grade": "C",
+   "water": {
+    "yaw": -16,
+    "frm": -68,
+    "to": 36,
+    "shore": 30
+   },
+   "auto": true,
+   "conf": 0.89
+  },
+  {
+   "id": "beach-access-50",
+   "name": "Beach Access 50",
+   "island": "Galiano Island",
+   "src": "lab/s/beach-access-50.jpg",
+   "builtin": false,
+   "review": 16,
+   "grade": "C",
+   "water": {
+    "yaw": -84,
+    "frm": -88,
+    "to": -79,
+    "shore": 30
+   },
+   "auto": true,
+   "conf": 0.57
+  },
+  {
+   "id": "bellhouse-point",
+   "name": "Bellhouse Point",
+   "island": "Galiano Island",
+   "src": "lab/s/bellhouse-point.jpg",
+   "builtin": false,
+   "review": 17,
+   "grade": "A",
+   "water": {
+    "yaw": 4,
+    "frm": -42,
+    "to": 52,
+    "shore": 30
+   },
+   "auto": true,
+   "conf": 0.95
+  },
+  {
+   "id": "maple-bay",
+   "name": "Maple Bay",
+   "island": "Galiano Island",
+   "src": "lab/s/maple-bay.jpg",
+   "builtin": false,
+   "review": 19,
+   "grade": "A",
+   "water": {
+    "yaw": 179,
+    "frm": 78,
+    "to": 281,
+    "shore": 30
+   },
+   "auto": true,
+   "conf": 0.96
+  },
+  {
+   "id": "margaret-beach",
+   "name": "Margaret Beach",
+   "island": "Galiano Island",
+   "src": "lab/s/margaret-beach.jpg",
+   "builtin": false,
+   "review": 20,
+   "grade": "A",
+   "water": {
+    "yaw": -57,
+    "frm": -69,
+    "to": -44,
+    "shore": 30
+   },
+   "auto": true,
+   "conf": 0.83
+  },
+  {
+   "id": "matthew-beach",
+   "name": "Matthew Beach",
+   "island": "Galiano Island",
+   "src": "lab/s/matthew-beach.jpg",
+   "builtin": false,
+   "review": 21,
+   "grade": "A",
+   "water": {
+    "yaw": 0,
+    "frm": -63,
+    "to": 63,
+    "shore": 30
+   },
+   "auto": true,
+   "conf": 0.95
+  },
+  {
+   "id": "montague-drive-to",
+   "name": "Montague Drive To",
+   "island": "Galiano Island",
+   "src": "lab/s/montague-drive-to.jpg",
+   "builtin": false,
+   "review": 22,
+   "grade": "A",
+   "water": {
+    "yaw": 0,
+    "frm": -30,
+    "to": 31,
+    "shore": 30
+   },
+   "auto": true,
+   "conf": 0.72
+  },
+  {
+   "id": "retreat-cove",
+   "name": "Retreat Cove",
+   "island": "Galiano Island",
+   "src": "lab/s/retreat-cove.jpg",
+   "builtin": false,
+   "review": 24,
+   "grade": "B",
+   "water": {
+    "yaw": 133,
+    "frm": 104,
+    "to": 162,
+    "shore": 30
+   },
+   "auto": true,
+   "conf": 0.9
+  },
+  {
+   "id": "bennett-bay",
+   "name": "Bennett Bay",
+   "island": "Mayne Island",
+   "src": "lab/s/bennett-bay.jpg",
+   "builtin": false,
+   "review": 25,
+   "grade": "B",
+   "water": {
+    "yaw": -10,
+    "frm": -38,
+    "to": 20,
+    "shore": 30
+   },
+   "auto": true,
+   "conf": 0.84
+  },
+  {
+   "id": "campbell-bay",
+   "name": "Campbell Bay",
+   "island": "Mayne Island",
+   "src": "lab/s/campbell-bay.jpg",
+   "builtin": false,
+   "review": 26,
+   "grade": "C",
+   "water": {
+    "yaw": -4,
+    "frm": -64,
+    "to": 54,
+    "shore": 30
+   },
+   "auto": true,
+   "conf": 0.92
+  },
+  {
+   "id": "dinner-bay",
+   "name": "Dinner Bay",
+   "island": "Mayne Island",
+   "src": "lab/s/dinner-bay.jpg",
+   "builtin": false,
+   "review": 27,
+   "grade": "B",
+   "water": {
+    "yaw": 173,
+    "frm": 154,
+    "to": 193,
+    "shore": 30
+   },
+   "auto": true,
+   "conf": 0.76
+  },
+  {
+   "id": "lighthouse-point",
+   "name": "Lighthouse Point",
+   "island": "Mayne Island",
+   "src": "lab/s/lighthouse-point.jpg",
+   "builtin": false,
+   "review": 28,
+   "grade": "B",
+   "water": {
+    "yaw": -76,
+    "frm": -78,
+    "to": -74,
+    "shore": 30
+   },
+   "auto": true,
+   "conf": 0.55
+  },
+  {
+   "id": "village-bay",
+   "name": "Village Bay",
+   "island": "Mayne Island",
+   "src": "lab/s/village-bay.jpg",
+   "builtin": false,
+   "review": 30,
+   "grade": "B",
+   "water": {
+    "yaw": 26,
+    "frm": 24,
+    "to": 28,
+    "shore": 30
+   },
+   "auto": true,
+   "conf": 0.53
+  },
+  {
+   "id": "newcastle-park-1",
+   "name": "Newcastle Park 1",
+   "island": "Newcastle Island",
+   "src": "lab/s/newcastle-park-1.jpg",
+   "builtin": false,
+   "review": 31,
+   "grade": "C",
+   "water": {
+    "yaw": -2,
+    "frm": -44,
+    "to": 42,
+    "shore": 30
+   },
+   "auto": true,
+   "conf": 0.86
+  },
+  {
+   "id": "newcastle-south",
+   "name": "Newcastle South",
+   "island": "Newcastle Island",
+   "src": "lab/s/newcastle-south.jpg",
+   "builtin": false,
+   "review": 32,
+   "grade": "C",
+   "water": {
+    "yaw": -16,
+    "frm": -95,
+    "to": 64,
+    "shore": 30
+   },
+   "auto": true,
+   "conf": 0.95
+  },
+  {
+   "id": "bricky-bay",
+   "name": "Bricky Bay",
+   "island": "Pender Island (North)",
+   "src": "lab/s/bricky-bay.jpg",
+   "builtin": false,
+   "review": 33,
+   "grade": "B",
+   "water": {
+    "yaw": -6,
+    "frm": -58,
+    "to": 48,
+    "shore": 30
+   },
+   "auto": true,
+   "conf": 0.8
+  },
+  {
+   "id": "canal-road",
+   "name": "Canal Road",
+   "island": "Pender Island (North)",
+   "src": "lab/s/canal-road.jpg",
+   "builtin": false,
+   "review": 34,
+   "grade": "A",
+   "water": {
+    "yaw": 5,
+    "frm": -64,
+    "to": 76,
+    "shore": 30
+   },
+   "auto": true,
+   "conf": 0.89
+  },
+  {
+   "id": "clam-bay",
+   "name": "Clam Bay",
+   "island": "Pender Island (North)",
+   "src": "lab/s/clam-bay.jpg",
+   "builtin": false,
+   "review": 35,
+   "grade": "B",
+   "water": {
+    "yaw": 3,
+    "frm": -8,
+    "to": 15,
+    "shore": 30
+   },
+   "auto": true,
+   "conf": 0.66
+  },
+  {
+   "id": "gowland-bay",
+   "name": "Gowland Bay",
+   "island": "Pender Island (North)",
+   "src": "lab/s/gowland-bay.jpg",
+   "builtin": false,
+   "review": 36,
+   "grade": "C",
+   "water": {
+    "yaw": 14,
+    "frm": -26,
+    "to": 54,
+    "shore": 30
+   },
+   "auto": true,
+   "conf": 0.91
+  },
+  {
+   "id": "grimmer-bay",
+   "name": "Grimmer Bay",
+   "island": "Pender Island (North)",
+   "src": "lab/s/grimmer-bay.jpg",
+   "builtin": false,
+   "review": 37,
+   "grade": "B",
+   "water": {
+    "yaw": -12,
+    "frm": -60,
+    "to": 37,
+    "shore": 30
+   },
+   "auto": true,
+   "conf": 0.78
+  },
+  {
+   "id": "hamilton-beach",
+   "name": "Hamilton Beach",
+   "island": "Pender Island (North)",
+   "src": "lab/s/hamilton-beach.jpg",
+   "builtin": false,
+   "review": 38,
+   "grade": "A",
+   "water": {
+    "yaw": 2,
+    "frm": -74,
+    "to": 80,
+    "shore": 30
+   },
+   "auto": true,
+   "conf": 0.91
+  },
+  {
+   "id": "hope-bay",
+   "name": "Hope Bay",
+   "island": "Pender Island (North)",
+   "src": "lab/s/hope-bay.jpg",
+   "builtin": false,
+   "review": 39,
+   "grade": "B",
+   "water": {
+    "yaw": 3,
+    "frm": -8,
+    "to": 14,
+    "shore": 30
+   },
+   "auto": true,
+   "conf": 0.68
+  },
+  {
+   "id": "maather-beach",
+   "name": "Maather Beach",
+   "island": "Pender Island (North)",
+   "src": "lab/s/maather-beach.jpg",
+   "builtin": false,
+   "review": 40,
+   "grade": "C",
+   "water": {
+    "yaw": 22,
+    "frm": -16,
+    "to": 60,
+    "shore": 30
+   },
+   "auto": true,
+   "conf": 0.85
+  },
+  {
+   "id": "medicine-beach",
+   "name": "Medicine Beach",
+   "island": "Pender Island (North)",
+   "src": "lab/s/medicine-beach.jpg",
+   "builtin": false,
+   "review": 41,
+   "grade": "C",
+   "water": {
+    "yaw": -3,
+    "frm": -57,
+    "to": 52,
+    "shore": 30
+   },
+   "auto": true,
+   "conf": 0.93
+  },
+  {
+   "id": "mortimer-spit",
+   "name": "Mortimer Spit",
+   "island": "Pender Island (North)",
+   "src": "lab/s/mortimer-spit.jpg",
+   "builtin": false,
+   "review": 42,
+   "grade": "B",
+   "water": {
+    "yaw": -3,
+    "frm": -81,
+    "to": 76,
+    "shore": 30
+   },
+   "auto": true,
+   "conf": 0.97
+  },
+  {
+   "id": "poets-cove",
+   "name": "Poets Cove",
+   "island": "Pender Island (North)",
+   "src": "lab/s/poets-cove.jpg",
+   "builtin": false,
+   "review": 43,
+   "grade": "C",
+   "water": {
+    "yaw": 54,
+    "frm": 4,
+    "to": 104,
+    "shore": 30
+   },
+   "auto": true,
+   "conf": 0.95
+  },
+  {
+   "id": "thieves-bay",
+   "name": "Thieves Bay",
+   "island": "Pender Island (North)",
+   "src": "lab/s/thieves-bay.jpg",
+   "builtin": false,
+   "review": 44,
+   "grade": "C",
+   "water": {
+    "yaw": 10,
+    "frm": -34,
+    "to": 55,
+    "shore": 30
+   },
+   "auto": true,
+   "conf": 0.98
+  },
+  {
+   "id": "ziehro-beach",
+   "name": "Ziehro Beach",
+   "island": "Pender Island (North)",
+   "src": "lab/s/ziehro-beach.jpg",
+   "builtin": false,
+   "review": 45,
+   "grade": "A",
+   "water": {
+    "yaw": 82,
+    "frm": -15,
+    "to": 178,
+    "shore": 30
+   },
+   "auto": true,
+   "conf": 0.91
+  },
+  {
+   "id": "glenthorne-passage-east",
+   "name": "Glenthorne Passage East",
+   "island": "Prevost Island",
+   "src": "lab/s/glenthorne-passage-east.jpg",
+   "builtin": false,
+   "review": 46,
+   "grade": "C",
+   "water": {
+    "yaw": 65,
+    "frm": 57,
+    "to": 74,
+    "shore": 30
+   },
+   "auto": true,
+   "conf": 0.9
+  },
+  {
+   "id": "glenthorne-passage-north",
+   "name": "Glenthorne Passage North",
+   "island": "Prevost Island",
+   "src": "lab/s/glenthorne-passage-north.jpg",
+   "builtin": false,
+   "review": 47,
+   "grade": "B",
+   "water": {
+    "yaw": -6,
+    "frm": -58,
+    "to": 45,
+    "shore": 30
+   },
+   "auto": true,
+   "conf": 0.97
+  },
+  {
+   "id": "smugglers-beach",
+   "name": "Smugglers Beach",
+   "island": "Protection Island",
+   "src": "lab/s/smugglers-beach.jpg",
+   "builtin": false,
+   "review": 48,
+   "grade": "B",
+   "water": {
+    "yaw": 44,
+    "frm": -22,
+    "to": 110,
+    "shore": 30
+   },
+   "auto": true,
+   "conf": 0.91
+  },
+  {
+   "id": "reid-island",
+   "name": "Reid Island",
+   "island": "Reid Island",
+   "src": "lab/s/reid-island.jpg",
+   "builtin": false,
+   "review": 49,
+   "grade": "C",
+   "water": {
+    "yaw": -23,
+    "frm": -117,
+    "to": 72,
+    "shore": 30
+   },
+   "auto": true,
+   "conf": 0.91
+  },
+  {
+   "id": "beaver-point",
+   "name": "Beaver Point",
+   "island": "Saltspring Island",
+   "src": "lab/s/beaver-point.jpg",
+   "builtin": false,
+   "review": 50,
+   "grade": "C",
+   "water": {
+    "yaw": -6,
+    "frm": -41,
+    "to": 30,
+    "shore": 30
+   },
+   "auto": true,
+   "conf": 0.84
+  },
+  {
+   "id": "beddis-bay",
+   "name": "Beddis Bay",
+   "island": "Saltspring Island",
+   "src": "lab/s/beddis-bay.jpg",
+   "builtin": false,
+   "review": 51,
+   "grade": "C",
+   "water": {
+    "yaw": -3,
+    "frm": -87,
+    "to": 82,
+    "shore": 30
+   },
+   "auto": true,
+   "conf": 0.9
+  },
+  {
+   "id": "burgoyne-north",
+   "name": "Burgoyne North",
+   "island": "Saltspring Island",
+   "src": "lab/s/burgoyne-north.jpg",
+   "builtin": false,
+   "review": 52,
+   "grade": "B",
+   "water": {
+    "yaw": 12,
+    "frm": -36,
+    "to": 60,
+    "shore": 30
+   },
+   "auto": true,
+   "conf": 0.9
+  },
+  {
+   "id": "fernwood-beach",
+   "name": "Fernwood Beach",
+   "island": "Saltspring Island",
+   "src": "lab/s/fernwood-beach.jpg",
+   "builtin": false,
+   "review": 53,
+   "grade": "B",
+   "water": {
+    "yaw": 4,
+    "frm": -36,
+    "to": 43,
+    "shore": 30
+   },
+   "auto": true,
+   "conf": 0.69
+  },
+  {
+   "id": "fulford-private",
+   "name": "Fulford Private",
+   "island": "Saltspring Island",
+   "src": "lab/s/fulford-private.jpg",
+   "builtin": false,
+   "review": 54,
+   "grade": "C",
+   "water": {
+    "yaw": -140,
+    "frm": -164,
+    "to": -116,
+    "shore": 30
+   },
+   "auto": true,
+   "conf": 0.84
+  },
+  {
+   "id": "ganges-south",
+   "name": "Ganges South",
+   "island": "Saltspring Island",
+   "src": "lab/s/ganges-south.jpg",
+   "builtin": false,
+   "review": 55,
+   "grade": "B",
+   "water": {
+    "yaw": -16,
+    "frm": -72,
+    "to": 40,
+    "shore": 30
+   },
+   "auto": true,
+   "conf": 0.85
+  },
+  {
+   "id": "laurel-beach",
+   "name": "Laurel Beach",
+   "island": "Saltspring Island",
+   "src": "lab/s/laurel-beach.jpg",
+   "builtin": false,
+   "review": 56,
+   "grade": "B",
+   "water": {
+    "yaw": 140,
+    "frm": 134,
+    "to": 148,
+    "shore": 30
+   },
+   "auto": true,
+   "conf": 0.71
+  },
+  {
+   "id": "musgrave-landing",
+   "name": "Musgrave Landing",
+   "island": "Saltspring Island",
+   "src": "lab/s/musgrave-landing.jpg",
+   "builtin": false,
+   "review": 57,
+   "grade": "C",
+   "water": {
+    "yaw": 136,
+    "frm": 116,
+    "to": 156,
+    "shore": 30
+   },
+   "auto": true,
+   "conf": 0.87
+  },
+  {
+   "id": "price-bay",
+   "name": "Price Bay",
+   "island": "Saltspring Island",
+   "src": "lab/s/price-bay.jpg",
+   "builtin": false,
+   "review": 58,
+   "grade": "A",
+   "water": {
+    "yaw": -40,
+    "frm": -74,
+    "to": -4,
+    "shore": 30
+   },
+   "auto": true,
+   "conf": 0.91
+  },
+  {
+   "id": "sunset-point",
+   "name": "Sunset Point",
+   "island": "Saltspring Island",
+   "src": "lab/s/sunset-point.jpg",
+   "builtin": false,
+   "review": 59,
+   "grade": "B",
+   "water": {
+    "yaw": -25,
+    "frm": -44,
+    "to": -5,
+    "shore": 30
+   },
+   "auto": true,
+   "conf": 0.84
+  },
+  {
+   "id": "vesuvius-bay",
+   "name": "Vesuvius Bay",
+   "island": "Saltspring Island",
+   "src": "lab/s/vesuvius-bay.jpg",
+   "builtin": false,
+   "review": 60,
+   "grade": "B",
+   "water": {
+    "yaw": 114,
+    "frm": 52,
+    "to": 176,
+    "shore": 30
+   },
+   "auto": true,
+   "conf": 0.88
+  },
+  {
+   "id": "inner-bay",
+   "name": "Inner Bay",
+   "island": "Samuel Island",
+   "src": "lab/s/inner-bay.jpg",
+   "builtin": false,
+   "review": 61,
+   "grade": "A",
+   "water": {
+    "yaw": -12,
+    "frm": -72,
+    "to": 48,
+    "shore": 30
+   },
+   "auto": true,
+   "conf": 0.87
+  },
+  {
+   "id": "winter-cove",
+   "name": "Winter Cove",
+   "island": "Samuel Island",
+   "src": "lab/s/winter-cove.jpg",
+   "builtin": false,
+   "review": 62,
+   "grade": "A",
+   "water": {
+    "yaw": 64,
+    "frm": -11,
+    "to": 138,
+    "shore": 30
+   },
+   "auto": true,
+   "conf": 0.96
+  },
+  {
+   "id": "church-bay",
+   "name": "Church Bay",
+   "island": "Saturna Island",
+   "src": "lab/s/church-bay.jpg",
+   "builtin": false,
+   "review": 63,
+   "grade": "C",
+   "water": {
+    "yaw": 98,
+    "frm": 49,
+    "to": 147,
+    "shore": 30
+   },
+   "auto": true,
+   "conf": 0.76
+  },
+  {
+   "id": "fulford-harbour",
+   "name": "Fulford Harbour",
+   "island": "Saturna Island",
+   "src": "lab/s/fulford-harbour.jpg",
+   "builtin": false,
+   "review": 64,
+   "grade": "B",
+   "water": {
+    "yaw": 56,
+    "frm": 50,
+    "to": 61,
+    "shore": 30
+   },
+   "auto": true,
+   "conf": 0.56
+  },
+  {
+   "id": "saturna-beach",
+   "name": "Saturna Beach",
+   "island": "Saturna Island",
+   "src": "lab/s/saturna-beach.jpg",
+   "builtin": false,
+   "review": 65,
+   "grade": "C",
+   "water": {
+    "yaw": -22,
+    "frm": -83,
+    "to": 38,
+    "shore": 30
+   },
+   "auto": true,
+   "conf": 0.91
+  },
+  {
+   "id": "saturna-winter-cove",
+   "name": "Winter Cove",
+   "island": "Saturna Island",
+   "src": "lab/s/saturna-winter-cove.jpg",
+   "builtin": false,
+   "review": 66,
+   "grade": "C",
+   "water": {
+    "yaw": 2,
+    "frm": -43,
+    "to": 48,
+    "shore": 30
+   },
+   "auto": true,
+   "conf": 0.93
+  },
+  {
+   "id": "saturna-ziehro-beach",
+   "name": "Ziehro Beach",
+   "island": "Saturna Island",
+   "src": "lab/s/saturna-ziehro-beach.jpg",
+   "builtin": false,
+   "review": 67,
+   "grade": "C",
+   "water": {
+    "yaw": -18,
+    "frm": -81,
+    "to": 44,
+    "shore": 30
+   },
+   "auto": true,
+   "conf": 0.88
+  },
+  {
+   "id": "succulent-beach",
+   "name": "Succulent Beach",
+   "island": "Saturnina Island",
+   "src": "lab/s/succulent-beach.jpg",
+   "builtin": false,
+   "review": 68,
+   "grade": "A",
+   "water": {
+    "yaw": 80,
+    "frm": 44,
+    "to": 116,
+    "shore": 30
+   },
+   "auto": true,
+   "conf": 0.74
+  },
+  {
+   "id": "tent-island",
+   "name": "Tent Island",
+   "island": "",
+   "src": "lab/s/tent-island.jpg",
+   "builtin": false,
+   "review": 69,
+   "grade": "A",
+   "water": {
+    "yaw": -36,
+    "frm": -160,
+    "to": 88,
+    "shore": 30
+   },
+   "auto": true,
+   "conf": 0.84
+  },
+  {
+   "id": "best-beach-ever",
+   "name": "Best Beach Ever",
+   "island": "Thetis Island",
+   "src": "lab/s/best-beach-ever.jpg",
+   "builtin": false,
+   "review": 70,
+   "grade": "C",
+   "water": {
+    "yaw": 122,
+    "frm": 65,
+    "to": 178,
+    "shore": 30
+   },
+   "auto": true,
+   "conf": 0.95
+  },
+  {
+   "id": "ferry-beach",
+   "name": "Ferry Beach",
+   "island": "Thetis Island",
+   "src": "lab/s/ferry-beach.jpg",
+   "builtin": false,
+   "review": 71,
+   "grade": "A",
+   "water": {
+    "yaw": -11,
+    "frm": -62,
+    "to": 40,
+    "shore": 30
+   },
+   "auto": true,
+   "conf": 0.92
+  },
+  {
+   "id": "polkie-point",
+   "name": "Polkie Point",
+   "island": "Thetis Island",
+   "src": "lab/s/polkie-point.jpg",
+   "builtin": false,
+   "review": 72,
+   "grade": "A",
+   "water": {
+    "yaw": -38,
+    "frm": -148,
+    "to": 71,
+    "shore": 30
+   },
+   "auto": true,
+   "conf": 0.95
+  },
+  {
+   "id": "sunset-beach",
+   "name": "Sunset Beach",
+   "island": "Thetis Island",
+   "src": "lab/s/sunset-beach.jpg",
+   "builtin": false,
+   "review": 73,
+   "grade": "A",
+   "water": {
+    "yaw": -4,
+    "frm": -76,
+    "to": 67,
+    "shore": 30
+   },
+   "auto": true,
+   "conf": 0.98
+  },
+  {
+   "id": "nonamer",
+   "name": "Nonamer",
+   "island": "Vance Island",
+   "src": "lab/s/nonamer.jpg",
+   "builtin": false,
+   "review": 74,
+   "grade": "B",
+   "water": {
+    "yaw": -146,
+    "frm": -166,
+    "to": -126,
+    "shore": 30
+   },
+   "auto": true,
+   "conf": 0.72
+  },
+  {
+   "id": "hidden-midden",
+   "name": "Hidden Midden",
+   "island": "Vancouver Island, Chemainus",
+   "src": "lab/s/hidden-midden.jpg",
+   "builtin": false,
+   "review": 75,
+   "grade": "B",
+   "water": {
+    "yaw": -4,
+    "frm": -52,
+    "to": 43,
+    "shore": 30
+   },
+   "auto": true,
+   "conf": 0.86
+  },
+  {
+   "id": "vancouver-hidden-midden",
+   "name": "Hidden Midden",
+   "island": "Vancouver Island, Chemainus",
+   "src": "lab/s/vancouver-hidden-midden.jpg",
+   "builtin": false,
+   "review": 76,
+   "grade": "B",
+   "water": {
+    "yaw": -12,
+    "frm": -78,
+    "to": 53,
+    "shore": 30
+   },
+   "auto": true,
+   "conf": 0.86
+  },
+  {
+   "id": "kinsmen-beach",
+   "name": "Kinsmen Beach",
+   "island": "Vancouver Island, Chemainus",
+   "src": "lab/s/kinsmen-beach.jpg",
+   "builtin": false,
+   "review": 77,
+   "grade": "C",
+   "water": {
+    "yaw": -20,
+    "frm": -77,
+    "to": 37,
+    "shore": 30
+   },
+   "auto": true,
+   "conf": 0.75
+  },
+  {
+   "id": "crofton-black",
+   "name": "Crofton Black",
+   "island": "Vancouver Island, Crofton",
+   "src": "lab/s/crofton-black.jpg",
+   "builtin": false,
+   "review": 78,
+   "grade": "C",
+   "water": {
+    "yaw": -51,
+    "frm": -130,
+    "to": 28,
+    "shore": 30
+   },
+   "auto": true,
+   "conf": 0.87
+  },
+  {
+   "id": "crofton-north",
+   "name": "Crofton North",
+   "island": "Vancouver Island, Crofton",
+   "src": "lab/s/crofton-north.jpg",
+   "builtin": false,
+   "review": 79,
+   "grade": "B",
+   "water": {
+    "yaw": 178,
+    "frm": 120,
+    "to": 236,
+    "shore": 30
+   },
+   "auto": true,
+   "conf": 0.87
+  },
+  {
+   "id": "crofton-south",
+   "name": "Crofton South",
+   "island": "Vancouver Island, Crofton",
+   "src": "lab/s/crofton-south.jpg",
+   "builtin": false,
+   "review": 80,
+   "grade": "B",
+   "water": {
+    "yaw": -8,
+    "frm": -74,
+    "to": 56,
+    "shore": 30
+   },
+   "auto": true,
+   "conf": 0.91
+  },
+  {
+   "id": "osbourne-bay-beach",
+   "name": "Osbourne Bay Beach",
+   "island": "Vancouver Island, Crofton",
+   "src": "lab/s/osbourne-bay-beach.jpg",
+   "builtin": false,
+   "review": 81,
+   "grade": "C",
+   "water": {
+    "yaw": 142,
+    "frm": 61,
+    "to": 224,
+    "shore": 30
+   },
+   "auto": true,
+   "conf": 0.85
+  },
+  {
+   "id": "island-view-beach",
+   "name": "Island View Beach",
+   "island": "Vancouver Island",
+   "src": "lab/s/island-view-beach.jpg",
+   "builtin": false,
+   "review": 82,
+   "grade": "A",
+   "water": {
+    "yaw": -2,
+    "frm": -48,
+    "to": 44,
+    "shore": 30
+   },
+   "auto": true,
+   "conf": 0.81
+  },
+  {
+   "id": "coal-beach",
+   "name": "Coal Beach",
+   "island": "Vancouver Island, Ladysmith",
+   "src": "lab/s/coal-beach.jpg",
+   "builtin": false,
+   "review": 83,
+   "grade": "B",
+   "water": {
+    "yaw": -4,
+    "frm": -75,
+    "to": 68,
+    "shore": 30
+   },
+   "auto": true,
+   "conf": 0.97
+  },
+  {
+   "id": "holland-creek-beach",
+   "name": "Holland Creek Beach",
+   "island": "Vancouver Island, Ladysmith",
+   "src": "lab/s/holland-creek-beach.jpg",
+   "builtin": false,
+   "review": 84,
+   "grade": "C",
+   "water": {
+    "yaw": -125,
+    "frm": -126,
+    "to": -123,
+    "shore": 30
+   },
+   "auto": true,
+   "conf": 0.58
+  },
+  {
+   "id": "transfer-beach",
+   "name": "Transfer Beach",
+   "island": "Vancouver Island, Ladysmith",
+   "src": "lab/s/transfer-beach.jpg",
+   "builtin": false,
+   "review": 85,
+   "grade": "A",
+   "water": {
+    "yaw": -6,
+    "frm": -81,
+    "to": 70,
+    "shore": 30
+   },
+   "auto": true,
+   "conf": 0.95
+  },
+  {
+   "id": "maffeo-sutton-beach",
+   "name": "Maffeo Sutton Beach",
+   "island": "Vancouver Island, Nanaimo",
+   "src": "lab/s/maffeo-sutton-beach.jpg",
+   "builtin": false,
+   "review": 87,
+   "grade": "C",
+   "water": {
+    "yaw": -158,
+    "frm": 126,
+    "to": 277,
+    "shore": 30
+   },
+   "auto": true,
+   "conf": 0.94
+  },
+  {
+   "id": "seawalk-north",
+   "name": "Seawalk North",
+   "island": "Vancouver Island, Nanaimo",
+   "src": "lab/s/seawalk-north.jpg",
+   "builtin": false,
+   "review": 88,
+   "grade": "B",
+   "water": {
+    "yaw": -16,
+    "frm": -77,
+    "to": 45,
+    "shore": 30
+   },
+   "auto": true,
+   "conf": 0.84
+  },
+  {
+   "id": "kc-beach",
+   "name": "KC Beach",
+   "island": "Wallace Island",
+   "src": "lab/s/kc-beach.jpg",
+   "builtin": false,
+   "review": 89,
+   "grade": "C",
+   "water": {
+    "yaw": -19,
+    "frm": -40,
+    "to": 2,
+    "shore": 30
+   },
+   "auto": true,
+   "conf": 0.75
+  },
+  {
+   "id": "north-side",
+   "name": "North Side",
+   "island": "Wallace Island",
+   "src": "lab/s/north-side.jpg",
+   "builtin": false,
+   "review": 90,
+   "grade": "B",
+   "water": {
+    "yaw": 6,
+    "frm": -23,
+    "to": 35,
+    "shore": 30
+   },
+   "auto": true,
+   "conf": 0.81
+  },
+  {
+   "id": "panther-point",
+   "name": "Panther Point",
+   "island": "Wallace Island",
+   "src": "lab/s/panther-point.jpg",
+   "builtin": false,
+   "review": 91,
+   "grade": "C",
+   "water": {
+    "yaw": -2,
+    "frm": -8,
+    "to": 6,
+    "shore": 30
+   },
+   "auto": true,
+   "conf": 0.6
+  },
+  {
+   "id": "tiny-beach",
+   "name": "Tiny Beach",
+   "island": "Wallace Island",
+   "src": "lab/s/tiny-beach.jpg",
+   "builtin": false,
+   "review": 92,
+   "grade": "B",
+   "water": {
+    "yaw": -10,
+    "frm": -26,
+    "to": 6,
+    "shore": 30
+   },
+   "auto": true,
+   "conf": 0.81
+  }
+ ]
+}

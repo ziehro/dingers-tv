@@ -13,11 +13,20 @@
     color:#fff;font:600 3.2vh system-ui,sans-serif;text-shadow:0 2px 8px #000;transition:opacity .6s}
   #idle b{font:900 11vh system-ui,sans-serif;color:#FFD54F;letter-spacing:.02em}
   #idle span{opacity:.8;margin-top:1.5vh}
+  #tryb{position:absolute;left:3vh;bottom:3vh;padding:1vh 2vh;border-radius:2vh;background:#0b2433cc;color:#FFD54F;
+    font:700 2.6vh system-ui,sans-serif;display:none}
+  #ultra{position:absolute;inset:0;display:none;align-items:center;justify-content:center;background:#0b2433e6}
+  #ultra div{max-width:70vw;padding:5vh 7vh;border-radius:4vh;background:#123a52;border:.5vh solid #FFD54F;
+    color:#fff;text-align:center;font:600 3.4vh/1.4 system-ui,sans-serif;box-shadow:0 2vh 6vh #000a}
+  #ultra b{display:block;font:900 8vh system-ui,sans-serif;color:#FFD54F;margin-bottom:2vh}
+  #ultra i{display:block;font-style:normal;opacity:.75;margin-top:2.5vh;font-size:2.6vh}
 </style>
 </head>
 <body>
 <canvas id="gl"></canvas>
 <canvas id="hud"></canvas>
+<div id="tryb"></div>
+<div id="ultra"><div><b>That's the free try!</b>Want Dingers on the big screen anytime?<br>Get <span style="color:#FFD54F">Ultra Pro</span> in the app: 📺 TV + 🎧 Eyes Closed, no ads.<i>Hittin' Dingers! · ⋮ menu → Ultra Pro</i></div></div>
 <div id="idle"><b>DINGERS!</b><span id="idleMsg">Pick a spot on your phone and play</span></div>
 <script>
 'use strict';
@@ -328,8 +337,18 @@ function onMsg(m) {
     case 'sp': splash(+m.x, +m.z, +m.s || 0.5); break;
     case 'cam': S.cam = m.cam || 'stat'; S.joy = [0, 0]; break;
     case 'joy': S.joy = [+m.x || 0, +m.y || 0]; break;
+    case 'try': tryEnds = +m.s > 0 ? Date.now() + m.s * 1000 : 0; break;
+    case 'ultra': tryEnds = 0; document.getElementById('ultra').style.display = 'flex'; break;
   }
 }
+
+// Free TV try (phone has no Ultra): countdown badge bottom left.
+let tryEnds = 0;
+setInterval(() => {
+  const b = document.getElementById('tryb'), left = Math.round((tryEnds - Date.now()) / 1000);
+  if (left > 0) { b.style.display = 'block'; b.textContent = '📺 Free try · ' + Math.floor(left / 60) + ':' + String(left % 60).padStart(2, '0'); }
+  else b.style.display = 'none';
+}, 500);
 
 addEventListener('resize', () => { DPR = Math.min(2, devicePixelRatio || 1); });
 DPR = Math.min(2, devicePixelRatio || 1);
